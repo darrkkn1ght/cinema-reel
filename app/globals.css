@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+:root {
+  --cinema-black: #0b0b0b;
+  --paper: #faf7f0;
+  --ink: #0b0b0b;
+  --muted: #6e6a63;
+  --accent: #ff2424;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--cinema-black);
+  color: var(--paper);
+  overflow-x: clip;
+  max-width: 100vw;
+}
+
+body {
+  background-color: var(--cinema-black);
+  color: var(--paper);
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: clip;
+  max-width: 100vw;
+}
+
+.font-display {
+  font-family: var(--font-display), -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Pre-paint zero-flash shield */
+#studio-shield {
+  display: none;
+}
+html[data-studio-intro="active"] #studio-shield {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background-color: #0b0b0b;
+  pointer-events: all;
+}
+
+/* DaVinci Color Grade Simulation */
+.slog3-raw {
+  filter: saturate(0.22) contrast(0.76) brightness(1.08) sepia(0.05);
+}
+
+.kodak-graded {
+  filter: saturate(1.22) contrast(1.14) brightness(0.99);
+}
